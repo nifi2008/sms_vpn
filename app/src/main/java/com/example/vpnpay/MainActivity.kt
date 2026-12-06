@@ -229,6 +229,18 @@ class MainActivity : Activity() {
         row.addView(button("English", filled = current == "en") { setLanguage("en") }, buttonParams(8, 0))
         language.addView(row)
         addView(language, cardParams())
+
+        val docs = card()
+        docs.addView(section(if (current == "fa") "مستندات و راهنمای اتصال" else "Documentation & integration"))
+        docs.addView(text(
+            if (current == "fa") "الگوی JSON، هدر امنیتی، پاسخ سرور، راه‌اندازی endpoint و نکات امنیتی را ببینید."
+            else "View the JSON payload, security header, server response, endpoint setup and security notes.",
+            13f, muted
+        ).apply { setPadding(0, 0, 0, dp(12)) })
+        docs.addView(button(if (current == "fa") "باز کردن مستندات" else "Open documentation", filled = true) {
+            startActivity(Intent(this@MainActivity, DocsActivity::class.java))
+        })
+        addView(docs, cardParams())
     }
 
     private fun buildTabBar(): LinearLayout {
