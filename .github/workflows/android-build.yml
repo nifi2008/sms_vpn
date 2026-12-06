@@ -3,7 +3,7 @@ name: Build VPN Pay APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, 'redesign/**' ]
 
 permissions:
   contents: read
