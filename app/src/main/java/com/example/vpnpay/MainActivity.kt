@@ -38,11 +38,11 @@ class MainActivity : Activity() {
     private lateinit var pages: Array<View>
     private val tabs = mutableListOf<TextView>()
 
-    private val teal = Color.rgb(14, 124, 134)
-    private val ink = Color.rgb(24, 40, 62)
-    private val muted = Color.rgb(90, 104, 122)
-    private val surface = Color.WHITE
-    private val pageBg = Color.rgb(242, 246, 250)
+    private val teal = Color.rgb(105, 130, 255)
+    private val ink = Color.rgb(238, 243, 255)
+    private val muted = Color.rgb(163, 177, 204)
+    private val surface = Color.rgb(20, 30, 51)
+    private val pageBg = Color.rgb(10, 16, 30)
 
     companion object {
         private const val REQ_SMS = 100
@@ -271,7 +271,7 @@ class MainActivity : Activity() {
             val on = i == index
             t.setTextColor(if (on) teal else muted)
             t.typeface = if (on) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-            t.background = if (on) rounded(Color.rgb(224, 242, 241), 14) else null
+            t.background = if (on) rounded(Color.rgb(39, 52, 86), 14) else null
         }
     }
 
@@ -558,7 +558,12 @@ class MainActivity : Activity() {
     private fun card() = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(18), dp(18), dp(18), dp(18))
-        background = rounded(surface, 16)
+        background = GradientDrawable().apply {
+            setColor(surface)
+            cornerRadius = dp(18).toFloat()
+            setStroke(dp(1), Color.rgb(39, 53, 82))
+        }
+        elevation = dp(3).toFloat()
     }
 
     private fun cardParams() = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(14) }
